@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>李光耀 - 商务经理 / 商务BD</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#09090b;
+  --bg2:#111114;
+  --bg3:#1a1a1f;
+  --text:#f0f0f2;
+  --text2:#8b8b9e;
+  --accent:#0099cc;
+  --accent2:#007aa3;
+  --accent-dim:rgba(0,153,204,0.08);
+  --border:rgba(255,255,255,0.06);
+  --glass:rgba(255,255,255,0.04);
+  --glass-border:rgba(255,255,255,0.08);
+  /* Light section vars */
+  --lt-bg:#f8f8fa;
+  --lt-bg2:#ffffff;
+  --lt-bg3:#f0f0f4;
+  --lt-text:#1a1a2e;
+  --lt-text2:#5a5a72;
+  --lt-border:rgba(0,0,0,0.06);
+  --lt-accent:#0088bb;
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'PingFang SC','Microsoft YaHei',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit;}
+button{border:none;cursor:pointer;font-family:inherit;background:none;}
+.wrap{max-width:1700px;margin:0 auto;padding:0 60px;}
+
+/* ==================== LIQUID GLASS NAV ==================== */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  transition:all 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.nav.scrolled .nav-glass{
+  background:rgba(248,248,250,0.65);
+  backdrop-filter:blur(28px) saturate(1.6);
+  -webkit-backdrop-filter:blur(28px) saturate(1.6);
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.5) inset,
+    0 4px 20px rgba(0,0,0,0.06);
+}
+.nav-glass{
+  background:transparent;
+  backdrop-filter:blur(0px);
+  -webkit-backdrop-filter:blur(0px);
+  border-bottom:1px solid transparent;
+  transition:all 0.5s cubic-bezier(0.4,0,0.2,1);
+  position:relative;
+}
+/* Liquid glass refraction highlight */
+.nav-glass::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.12) 30%,rgba(255,255,255,0.06) 50%,rgba(255,255,255,0.12) 70%,transparent 100%);
+  opacity:0;transition:opacity 0.5s;
+}
+.nav.scrolled .nav-glass::before{opacity:1;}
+
+.nav-inner{
+  max-width:1700px;margin:0 auto;padding:20px 60px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.nav-logo{
+  font-size:20px;font-weight:700;letter-spacing:1px;
+  background:linear-gradient(135deg,#00d4ff,#00f0ff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-links{display:flex;align-items:center;gap:40px;}
+.nav-links button{
+  color:var(--text2);font-size:13px;font-weight:500;
+  letter-spacing:1.5px;text-transform:uppercase;
+  transition:color 0.3s;position:relative;
+}
+.nav.scrolled .nav-links button{color:var(--lt-text2);}
+.nav.scrolled .nav-links button:hover{color:var(--lt-accent);}
+.nav.scrolled .nav-logo{
+  background:linear-gradient(135deg,var(--lt-accent),#0099cc);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-links button::after{
+  content:'';position:absolute;bottom:-4px;left:0;
+  width:0;height:1.5px;background:var(--accent);
+  transition:width 0.3s;
+}
+.nav-links button:hover{color:var(--accent);}
+.nav-links button:hover::after{width:100%;}
+.nav-cta{
+  color:var(--accent)!important;
+  border:1px solid rgba(0,212,255,0.35)!important;
+  padding:9px 22px!important;border-radius:6px!important;
+  transition:all 0.3s!important;
+  background:rgba(0,212,255,0.06)!important;
+}
+.nav-cta::after{display:none!important;}
+.nav-cta:hover{
+  background:var(--accent)!important;
+  color:var(--bg)!important;
+  border-color:var(--accent)!important;
+}
+
+/* ==================== HERO WITH VIDEO ==================== */
+.hero{
+  position:relative;width:100%;height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-video{
+  position:absolute;inset:0;z-index:0;
+}
+.hero-video video{
+  width:100%;height:100%;object-fit:cover;
+}
+.hero-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(
+    160deg,
+    rgba(9,9,11,0.82) 0%,
+    rgba(12,8,28,0.72) 50%,
+    rgba(9,9,11,0.85) 100%
+  );
+}
+.hero-content{
+  position:relative;z-index:2;text-align:center;
+  max-width:920px;padding:0 40px;
+}
+.hero-name{
+  font-size:clamp(48px,7.5vw,84px);
+  font-weight:800;line-height:1.08;
+  letter-spacing:-3px;margin-bottom:24px;
+}
+/* ShinyText effect */
+.shiny-text{
+  display:inline-block;
+  background-image:linear-gradient(120deg, #b5b5b5 0%, #b5b5b5 35%, #ffffff 50%, #b5b5b5 65%, #b5b5b5 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shinySlide 2s linear infinite;
+}
+.shiny-accent{
+  background-image:linear-gradient(120deg, #00d4ff 0%, #00d4ff 35%, #ffffff 50%, #00d4ff 65%, #00d4ff 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shinySlide 3s linear infinite;
+}
+@keyframes shinySlide{
+  0%{background-position:150% center;}
+  100%{background-position:-50% center;}
+}
+
+.hero-name .line1{
+  display:block;
+  background-image:linear-gradient(120deg, #00d4ff 0%, #00d4ff 35%, #ffffff 50%, #00d4ff 65%, #00d4ff 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:heroSlide 0.9s ease-out 0.1s forwards, shinySlide 3s linear 1s infinite;
+  opacity:0;
+}
+.hero-name .line2{
+  display:block;font-size:0.58em;letter-spacing:0;font-weight:700;
+  color:var(--text);-webkit-text-fill-color:var(--text);
+  animation:heroSlide 0.9s ease-out 0.3s forwards;opacity:0;
+}
+@keyframes heroSlide{
+  from{opacity:0;transform:translateY(32px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.hero-role{
+  font-size:15px;color:var(--accent);font-weight:500;
+  letter-spacing:4px;text-transform:uppercase;
+  margin-bottom:24px;
+  animation:fadeUp 0.8s ease-out 0.55s forwards;opacity:0;
+}
+.hero-desc{
+  font-size:15px;color:var(--text2);line-height:1.9;
+  margin-bottom:44px;max-width:700px;margin-left:auto;margin-right:auto;
+  animation:fadeUp 0.8s ease-out 0.7s forwards;opacity:0;
+}
+.hero-btns{
+  display:flex;gap:20px;justify-content:center;
+  animation:fadeUp 0.8s ease-out 0.85s forwards;opacity:0;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(18px);}
+  to{opacity:1;transform:translateY(0);}
+}
+/* === Specular Button === */
+.btn{
+  padding:14px 36px;font-size:13px;font-weight:600;
+  border-radius:8px;letter-spacing:0.8px;
+  text-transform:uppercase;transition:all 0.3s;
+  position:relative;overflow:visible;isolation:isolate;
+}
+.btn::before{
+  content:'';position:absolute;inset:-2px;border-radius:inherit;
+  background:conic-gradient(from var(--spec-angle,220deg),
+    transparent 0%,transparent 28%,
+    rgba(255,255,255,0.7) 36%,rgba(0,212,255,0.9) 40%,rgba(255,255,255,0.7) 44%,
+    transparent 52%,transparent 100%);
+  opacity:var(--spec-opacity,0);
+  transition:opacity 0.35s;z-index:-1;pointer-events:none;
+}
+.btn:hover::before{opacity:1;}
+.btn-fill{
+  background:var(--accent);color:var(--bg);
+  border:1px solid var(--accent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.15),0 6px 20px rgba(0,212,255,0.2);
+}
+.btn-fill:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.15),0 14px 36px rgba(0,212,255,0.35);}
+.btn-ghost{
+  background:rgba(255,255,255,0.03);color:var(--accent);
+  border:1px solid rgba(0,212,255,0.3);
+  backdrop-filter:blur(8px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.04),0 6px 20px rgba(0,0,0,0.2);
+}
+.btn-ghost:hover{background:var(--accent);color:var(--bg);transform:translateY(-2px);}
+.nav-cta{position:relative;overflow:visible;isolation:isolate;}
+.nav-cta::before{
+  content:'';position:absolute;inset:-2px;border-radius:inherit;
+  background:conic-gradient(from var(--spec-angle,220deg),
+    transparent 0%,transparent 28%,
+    rgba(255,255,255,0.5) 36%,rgba(0,212,255,0.7) 40%,rgba(255,255,255,0.5) 44%,
+    transparent 52%,transparent 100%);
+  opacity:var(--spec-opacity,0);
+  transition:opacity 0.35s;z-index:-1;pointer-events:none;
+}
+.nav-cta:hover::before{opacity:1;}
+
+.hero-scroll{
+  position:absolute;bottom:32px;left:50%;
+  transform:translateX(-50%);z-index:2;text-align:center;
+  animation:bounce 2.4s ease-in-out infinite;
+}
+.scroll-pill{
+  width:26px;height:42px;border:1.5px solid rgba(0,212,255,0.35);
+  border-radius:16px;margin:0 auto 10px;position:relative;
+}
+.scroll-pill span{
+  position:absolute;top:7px;left:50%;transform:translateX(-50%);
+  width:2.5px;height:6px;background:var(--accent);border-radius:2px;
+  animation:scrollDot 1.6s ease-in-out infinite;
+}
+@keyframes scrollDot{
+  0%{transform:translateX(-50%) translateY(0);opacity:1;}
+  100%{transform:translateX(-50%) translateY(18px);opacity:0;}
+}
+.hero-scroll p{font-size:10px;color:var(--text2);letter-spacing:2px;text-transform:uppercase;}
+@keyframes bounce{
+  0%,100%{transform:translateX(-50%) translateY(0);}
+  50%{transform:translateX(-50%) translateY(6px);}
+}
+
+/* ==================== ABOUT (浅色) ==================== */
+.about{padding:140px 0;background:var(--lt-bg);border-top:1px solid var(--lt-border);}
+.about-grid{
+  display:grid;grid-template-columns:320px 1fr;
+  gap:80px;align-items:start;
+}
+.avatar-box{
+  width:260px;height:260px;
+  border:1px solid rgba(0,136,187,0.15);border-radius:12px;
+  background:linear-gradient(135deg,var(--lt-bg3),var(--lt-bg2));
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  box-shadow:0 8px 32px rgba(0,0,0,0.06);
+}
+.avatar-box img{
+  width:100%;height:100%;object-fit:cover;
+  display:block;
+}
+.avatar-box::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent,rgba(0,136,187,0.04));
+  pointer-events:none;
+}
+.avatar-letters{
+  font-size:64px;font-weight:800;letter-spacing:-2px;
+  background:linear-gradient(135deg,var(--lt-accent),#0099cc);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  opacity:0.55;
+}
+.info-card{
+  background:var(--lt-bg2);border:1px solid var(--lt-border);
+  border-radius:12px;padding:26px;margin-top:28px;
+  box-shadow:0 4px 16px rgba(0,0,0,0.04);
+}
+.info-card h3{
+  font-size:12px;color:var(--lt-text2);text-transform:uppercase;
+  letter-spacing:2px;margin-bottom:18px;font-weight:600;
+}
+.info-line{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:12px 0;border-bottom:1px solid var(--lt-border);
+}
+.info-line:last-child{border-bottom:none;}
+.info-k{font-size:11px;color:var(--lt-text2);text-transform:uppercase;letter-spacing:1px;}
+.info-v{font-size:13px;color:var(--lt-accent);}
+.info-v a{color:var(--lt-accent);transition:color 0.3s;}
+.info-v a:hover{color:var(--accent2);}
+
+.about-right{display:flex;flex-direction:column;gap:44px;}
+.sec-title{
+  font-size:40px;font-weight:700;margin-bottom:24px;
+  background:linear-gradient(135deg,var(--lt-accent),#0099cc);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.about-right .desc p{
+  font-size:15px;color:var(--lt-text2);line-height:1.9;margin-bottom:16px;
+}
+
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.num-box{
+  background:var(--lt-bg2);border:1px solid var(--lt-border);
+  border-radius:10px;padding:26px 16px;text-align:center;
+  transition:all 0.35s;box-shadow:0 2px 12px rgba(0,0,0,0.03);
+}
+.num-box:hover{
+  border-color:rgba(0,136,187,0.2);transform:translateY(-4px);
+  box-shadow:0 10px 28px rgba(0,136,187,0.08);
+}
+.num-val{
+  font-size:32px;font-weight:800;
+  background:linear-gradient(135deg,var(--lt-accent),#0099cc);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:6px;
+}
+.num-lbl{font-size:11px;color:var(--lt-text2);text-transform:uppercase;letter-spacing:1px;}
+
+.sub-title{
+  font-size:26px;font-weight:700;margin-bottom:18px;
+  background:linear-gradient(135deg,var(--lt-accent),#0099cc);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.tl{margin-top:4px;}
+.tl-row{
+  display:grid;grid-template-columns:150px 1fr;gap:28px;
+  padding:24px 0;border-bottom:1px solid var(--lt-border);
+}
+.tl-row:last-child{border-bottom:none;}
+.tl-date{font-size:13px;color:var(--lt-accent);font-weight:500;padding-top:3px;}
+.tl-body h4{font-size:17px;font-weight:600;margin-bottom:4px;color:var(--lt-text);}
+.tl-body .tl-co{font-size:12px;color:var(--lt-text2);margin-bottom:12px;letter-spacing:0.5px;}
+.tl-body p{font-size:13px;color:var(--lt-text2);line-height:1.85;}
+
+/* ==================== PROJECTS (浅色) ==================== */
+.projects{padding:140px 0;background:var(--lt-bg3);border-top:1px solid var(--lt-border);}
+.sec-head{text-align:center;margin-bottom:68px;}
+.sec-head h2{
+  font-size:40px;font-weight:700;margin-bottom:14px;
+  background:linear-gradient(135deg,var(--lt-accent),#0099cc);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.sec-head p{font-size:14px;color:var(--lt-text2);}
+
+.p-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;}
+.p-card{
+  background:var(--lt-bg2);border:1px solid var(--lt-border);
+  border-radius:14px;overflow:hidden;transition:all 0.35s;cursor:default;
+  box-shadow:0 4px 16px rgba(0,0,0,0.04);
+}
+.p-card:hover{
+  transform:translateY(-6px);border-color:rgba(0,136,187,0.18);
+  box-shadow:0 18px 44px rgba(0,136,187,0.1);
+}
+.p-vis{height:200px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.p-vis::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 30%,var(--lt-bg2) 100%);
+}
+.p-vis svg{
+  width:80px;height:80px;opacity:0.35;
+  position:relative;z-index:1;
+  filter:drop-shadow(0 4px 12px rgba(255,255,255,0.15));
+}
+.p-vis img{
+  width:100%;height:100%;object-fit:cover;
+  position:absolute;inset:0;
+}
+.p-body{padding:24px 28px 28px;}
+.p-body .p-date{
+  font-size:11px;color:var(--lt-accent);letter-spacing:1px;
+  text-transform:uppercase;margin-bottom:10px;font-weight:500;
+}
+.p-body h3{font-size:20px;font-weight:700;margin-bottom:8px;color:var(--lt-text);}
+.p-body .p-role{font-size:12px;color:var(--lt-text2);margin-bottom:14px;font-weight:500;}
+.p-body > p{font-size:13px;color:var(--lt-text2);line-height:1.85;margin-bottom:18px;}
+.p-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;}
+.p-tag{
+  background:rgba(0,136,187,0.06);color:var(--lt-accent);
+  padding:4px 12px;border-radius:16px;font-size:10px;
+  border:1px solid rgba(0,136,187,0.12);letter-spacing:0.5px;
+}
+.p-res{
+  background:rgba(0,136,187,0.03);border:1px solid var(--lt-border);
+  border-radius:8px;padding:16px 20px;
+}
+.p-res h4{
+  font-size:11px;color:var(--lt-accent);text-transform:uppercase;
+  letter-spacing:1.5px;margin-bottom:8px;font-weight:600;
+}
+.p-res li{
+  font-size:12px;color:var(--lt-text2);line-height:1.75;
+  list-style:none;padding-left:14px;position:relative;margin-bottom:4px;
+}
+.p-res li::before{
+  content:'';position:absolute;left:0;top:8px;
+  width:5px;height:5px;border-radius:50%;
+  background:var(--lt-accent);opacity:0.5;
+}
+
+/* ==================== SKILLS (浅色) ==================== */
+.skills{padding:140px 0;background:var(--lt-bg);border-top:1px solid var(--lt-border);}
+.sk-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:24px;margin-bottom:48px;
+}
+.sk{
+  background:var(--lt-bg2);border:1px solid var(--lt-border);
+  border-radius:12px;padding:32px 24px;
+  transition:all 0.35s;position:relative;overflow:hidden;
+  box-shadow:0 2px 12px rgba(0,0,0,0.03);
+}
+.sk::after{
+  content:'';position:absolute;bottom:0;left:0;
+  height:2.5px;width:0;
+  background:linear-gradient(90deg,var(--lt-accent),#0099cc);
+  transition:width 0.3s;
+}
+.sk:hover{
+  border-color:rgba(0,136,187,0.18);transform:translateY(-5px);
+  box-shadow:0 14px 36px rgba(0,136,187,0.08);
+}
+.sk:hover::after{width:100%;}
+.sk-ico{font-size:32px;margin-bottom:16px;display:block;}
+.sk h3{font-size:17px;font-weight:600;margin-bottom:10px;color:var(--lt-text);}
+.sk p{font-size:13px;color:var(--lt-text2);line-height:1.75;}
+.sk-foot{text-align:center;padding-top:36px;border-top:1px solid var(--lt-border);}
+.sk-foot p{font-size:13px;color:var(--lt-text2);font-style:italic;}
+
+/* ==================== CONTACT (浅色) ==================== */
+.contact{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:140px 40px;overflow:hidden;
+  background:var(--lt-bg3);border-top:1px solid var(--lt-border);
+}
+.contact::before{
+  content:'';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(0,136,187,0.06) 0%,transparent 70%);
+  filter:blur(50px);
+}
+.ct-inner{
+  position:relative;z-index:2;max-width:860px;
+  margin:0 auto;text-align:center;
+}
+.ct-inner h2{
+  font-size:clamp(32px,5vw,48px);font-weight:700;
+  margin-bottom:20px;
+  background:linear-gradient(135deg,var(--lt-accent),#0099cc);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  line-height:1.2;
+}
+.ct-inner>p{font-size:15px;color:var(--lt-text2);line-height:1.9;margin-bottom:48px;}
+.ct-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+  padding:36px;background:var(--lt-bg2);
+  border:1px solid var(--lt-border);border-radius:14px;
+  margin-bottom:48px;box-shadow:0 4px 16px rgba(0,0,0,0.04);
+}
+.ct-m{display:flex;flex-direction:column;align-items:center;gap:12px;}
+.ct-m .ct-ico{font-size:32px;}
+.ct-m h3{font-size:14px;font-weight:600;color:var(--lt-text);}
+.ct-m a{color:var(--lt-accent);font-size:13px;transition:color 0.3s;}
+.ct-m a:hover{color:var(--accent2);}
+.ct-m p{color:var(--lt-text2);font-size:13px;}
+.ct-foot{padding-top:32px;border-top:1px solid var(--lt-border);}
+.ct-foot p{font-size:12px;color:var(--lt-text2);letter-spacing:0.5px;}
+
+/* ==================== RESPONSIVE ==================== */
+@media(max-width:1200px){
+  .wrap{padding:0 32px;}
+  .nav-inner{padding:18px 32px;}
+  .about-grid{grid-template-columns:1fr;gap:56px;}
+  .p-grid{grid-template-columns:1fr;}
+  .nums{grid-template-columns:repeat(2,1fr);}
+  .sk-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:768px){
+  .wrap{padding:0 20px;}
+  .nav-inner{padding:14px 20px;}
+  .nav-links{display:none;}
+  .hero-name{font-size:36px;letter-spacing:-1px;}
+  .about,.projects,.skills{padding:72px 0;}
+  .sec-title{font-size:28px;}
+  .sec-head h2{font-size:28px;}
+  .nums{grid-template-columns:repeat(2,1fr);gap:12px;}
+  .num-box{padding:18px 12px;}
+  .num-val{font-size:24px;}
+  .tl-row{grid-template-columns:1fr;gap:6px;}
+  .ct-grid{grid-template-columns:1fr;padding:24px;}
+  .contact{padding:72px 20px;min-height:auto;}
+  .sk-grid{grid-template-columns:1fr;}
+  .p-body{padding:20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV (液态玻璃) ===== -->
+<nav class="nav" id="nav">
+  <div class="nav-glass">
+    <div class="nav-inner">
+      <div class="nav-logo">个人简历</div>
+      <div class="nav-links">
+        <button onclick="go('hero')">首页</button>
+        <button onclick="go('about')">关于</button>
+        <button onclick="go('projects')">项目</button>
+        <button onclick="go('skills')">能力</button>
+        <button class="nav-cta" onclick="go('contact')">联系我</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO (视频背景) ===== -->
+<section id="hero" class="hero">
+  <div class="hero-video">
+    <video autoplay muted loop playsinline>
+      <source src="hero-bg.webm" type="video/webm">
+    </video>
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <h1 class="hero-name">
+      <span class="line1">李光耀</span>
+      <span class="line2">Business & Strategy</span>
+    </h1>
+    <p class="hero-role"><span class="shiny-text">商务经理 · 商务BD · 项目管理</span></p>
+    <p class="hero-desc">5年商务与项目管理经验，专注于B端大客户拓展、数字化转型与商业策略。<br>累计交付20+项目，实现年营收700万元，推动区域市场占有率提升89%。</p>
+    <div class="hero-btns">
+      <button class="btn btn-fill" onclick="go('projects')">查看项目</button>
+      <button class="btn btn-ghost" onclick="go('contact')">获取联系</button>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-pill"><span></span></div>
+    <p>向下滚动</p>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <!-- Left -->
+      <div>
+        <div class="avatar-box"><img src="avatar.png" alt="李光耀"></div>
+        <div class="info-card">
+          <h3>基本信息</h3>
+          <div class="info-line"><span class="info-k">电话</span><span class="info-v"><a href="tel:15558019857">155-5801-9857</a></span></div>
+          <div class="info-line"><span class="info-k">邮箱</span><span class="info-v"><a href="mailto:1149047188@qq.com">1149047188@qq.com</a></span></div>
+          <div class="info-line"><span class="info-k">性别</span><span class="info-v">男</span></div>
+          <div class="info-line"><span class="info-k">年龄</span><span class="info-v">28岁</span></div>
+          <div class="info-line"><span class="info-k">学历</span><span class="info-v">本科</span></div>
+          <div class="info-line"><span class="info-k">院校</span><span class="info-v">黄河科技学院</span></div>
+          <div class="info-line"><span class="info-k">专业</span><span class="info-v">机械设计制造及自动化</span></div>
+          <div class="info-line"><span class="info-k">户籍</span><span class="info-v">河南郑州</span></div>
+          <div class="info-line"><span class="info-k">工作年限</span><span class="info-v">5年</span></div>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="about-right">
+        <div class="desc">
+          <h2 class="sec-title">关于我</h2>
+          <p>拥有5年商务与项目管理经验，擅长从0到1搭建销售体系、拓展B端大客户以及推动企业数字化转型。曾服务于恒生电子集团旗下子公司和智能机电科技企业，深度参与交通文旅智能化、客运站务系统、游船智能调度等多个行业数字化项目。</p>
+          <p>在商务工作中，主导完成了20+项目交付，年度营收达700万元，推动区域市场占有率提升89%。同时具备海外市场拓展经验，负责Google Ads投放、SEO优化和国际展会布局，能够从商务谈判到项目落地提供全链路支持。</p>
+        </div>
+
+        <div class="nums">
+          <div class="num-box"><div class="num-val">20+</div><div class="num-lbl">项目交付</div></div>
+          <div class="num-box"><div class="num-val">700万</div><div class="num-lbl">年度营收</div></div>
+          <div class="num-box"><div class="num-val">89%</div><div class="num-lbl">市占率提升</div></div>
+          <div class="num-box"><div class="num-val">5年</div><div class="num-lbl">工作经验</div></div>
+        </div>
+
+        <div>
+          <h2 class="sub-title">工作经历</h2>
+          <div class="tl">
+            <div class="tl-row">
+              <div class="tl-date">2026.02 — 至今</div>
+              <div class="tl-body">
+                <h4>销售经理</h4>
+                <div class="tl-co">杭州希纳博智能机电科技有限公司 · 20000元/月</div>
+                <p>负责销售体系从0到1搭建，明确组织架构、岗位职责与考核机制。主导销售团队的招聘、培训及梯队建设，制定并迭代销售SOP流程。制定年度及中长期销售战略，深度拓展招投标渠道，攻坚B端大客户（央企/国企），联合中国建筑等标杆企业举办技术观摩会。制定品牌宣传方案，负责国内外SEO和Google Ads投放，拓展海外市场与国际展会布局。</p>
+              </div>
+            </div>
+            <div class="tl-row">
+              <div class="tl-date">2022.04 — 2026.02</div>
+              <div class="tl-body">
+                <h4>商务经理</h4>
+                <div class="tl-co">浙江恒生长运网络科技有限公司（恒生电子集团） · 20000元/月</div>
+                <p>统筹浙江省内核心业务布局，主导西湖游船系统优化、客运站建设与系统迁移、政府/企业综合平台搭建等重点项目，对项目需求、资源、进度、成本及成果负总责。搭建并管理项目团队（峰值5人），建立全流程管理机制，确保项目交付率100%。对接政府部门维护高层合作关系。创新"交通+场景"服务模式，开拓定制班线、演唱会专线、与滴滴合作站点巴士等新业务。累计完成20个项目交付，年营收700万元，推动区域市场占有率提升89%。</p>
+              </div>
+            </div>
+            <div class="tl-row">
+              <div class="tl-date">2021.04 — 2022.04</div>
+              <div class="tl-body">
+                <h4>总经理助理</h4>
+                <div class="tl-co">上海安能聚创供应链管理有限公司 · 9000元/月</div>
+                <p>撰写商业计划书、项目可行性报告、磋商响应文件等商业文档。协助总经理开展行业市场研究、竞品分析，提供战略决策数据与洞察建议。拆解战略目标为项目，牵头跨部门资源推进项目执行。独立撰写商业计划书和项目立项报告，以视觉化PPT呈现业务逻辑。陪同董事长出差上海、武汉、山东、重庆等地实地勘查项目。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects" class="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>精选项目</h2>
+      <p>从需求调研到商务谈判再到项目交付的完整经历</p>
+    </div>
+
+    <div class="p-grid">
+      <!-- 西湖游船 -->
+      <div class="p-card">
+        <div class="p-vis" style="background:linear-gradient(135deg,#0066cc,#00d4ff);">
+          <img src="p1-boat.jpg" alt="西湖游船智能调度">
+        </div>
+        <div class="p-body">
+          <div class="p-date">2022.06 — 2022.12</div>
+          <h3>西湖游船智能调度系统优化</h3>
+          <div class="p-role">商务经理 · 浙江恒生长运网络科技有限公司</div>
+          <p>西湖景区原有游船调度系统依赖人工排班，存在运力浪费、游客等待时间长、数据统计滞后等问题。负责与景区管理方、运营团队需求调研，梳理游船班次、客流高峰、船只运维等核心痛点，输出《项目需求规格说明书》。联动产品、研发团队制定智能调度方案，整合实时客流数据、天气预警、船只状态，实现自动排班与动态调度。完成方案演示与商务谈判，签订项目合同。跟进项目上线与试运行，推动3次功能迭代优化。</p>
+          <div class="p-tags">
+            <span class="p-tag">智能调度</span><span class="p-tag">需求调研</span>
+            <span class="p-tag">商务谈判</span><span class="p-tag">方案演示</span>
+          </div>
+          <div class="p-res">
+            <h4>项目成果</h4>
+            <ul>
+              <li>游船平均载客率提升 25%，游客平均等待时间缩短 40%</li>
+              <li>景区运营人力成本降低 15%</li>
+              <li>获景区管理方年度优秀合作项目表彰，为公司拓展文旅交通类项目奠定标杆案例</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 客运站 -->
+      <div class="p-card">
+        <div class="p-vis" style="background:linear-gradient(135deg,#6400ff,#00d4ff);">
+          <img src="p2-station.jpg" alt="客运站站务系统替换">
+        </div>
+        <div class="p-body">
+          <div class="p-date">2023.03 — 2023.10</div>
+          <h3>客运站站务系统替换</h3>
+          <div class="p-role">商务经理 · 浙江恒生长运网络科技有限公司</div>
+          <p>响应浙江省运管局"城乡交通一体化"规划，牵头3个县级客运站站址迁移及原有站务系统升级改造项目。对接省运管局及3家县级客运站，明确迁移时间节点、数据迁移范围及系统功能升级需求，制定分阶段项目实施计划。主导商务谈判与合同签署，统筹硬件部署、软件安装、数据迁移、人员培训等全流程。建立每日进度同步机制，设计数据迁移校验方案确保数据完整性与准确性。</p>
+          <div class="p-tags">
+            <span class="p-tag">系统迁移</span><span class="p-tag">数据迁移</span>
+            <span class="p-tag">政府对接</span><span class="p-tag">项目管理</span>
+          </div>
+          <div class="p-res">
+            <h4>项目成果</h4>
+            <ul>
+              <li>3个客运站均提前3天完成迁移与系统上线，数据迁移准确率达100%</li>
+              <li>业务中断时间控制在2小时内</li>
+              <li>推动全省客运站务系统标准化率提升12%，获省运管局书面表扬</li>
+              <li>为公司赢得后续5个同类项目合作意向</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 销售体系 -->
+      <div class="p-card">
+        <div class="p-vis" style="background:linear-gradient(135deg,#00d4ff,#0099ff);">
+          <img src="p3-company.jpg" alt="杭州希纳博智能机电科技有限公司">
+        </div>
+        <div class="p-body">
+          <div class="p-date">2026.02 — 至今</div>
+          <h3>销售体系从0到1搭建</h3>
+          <div class="p-role">销售经理 · 杭州希纳博智能机电科技有限公司</div>
+          <p>负责整个销售体系的搭建工作，明确组织架构、岗位职责与考核机制。主导销售团队的招聘、培训及梯队建设，制定并迭代销售SOP流程，提升团队整体作战效率。制定年度及中长期销售战略与拓展方案，明确市场切入路径。深度拓展招投标渠道，攻坚B端大客户（大型央企、国企）。参与核心业务数据指标的制定与复盘，为战略调整提供数据依据。</p>
+          <div class="p-tags">
+            <span class="p-tag">体系搭建</span><span class="p-tag">团队建设</span>
+            <span class="p-tag">大客户拓展</span><span class="p-tag">招投标</span>
+          </div>
+          <div class="p-res">
+            <h4>核心工作</h4>
+            <ul>
+              <li>联合中国建筑等标杆企业举办技术观摩会，建立长期合作信任基础</li>
+              <li>搭建招投标渠道，攻坚B端大型央企、国企客户</li>
+              <li>制定核心业务数据指标（销售漏斗、转化率、成本模型）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 海外业务 -->
+      <div class="p-card">
+        <div class="p-vis" style="background:linear-gradient(135deg,#00f0ff,#6400ff);">
+          <img src="p4-overseas.jpg" alt="海外业务全链路运营">
+        </div>
+        <div class="p-body">
+          <div class="p-date">2026.02 — 至今</div>
+          <h3>海外业务全链路运营</h3>
+          <div class="p-role">销售经理 · 杭州希纳博智能机电科技有限公司</div>
+          <p>从零拓展海外市场，布局国际展会、多平台自媒体账号矩阵。管理Google Ads投放策略，优化独立站用户体验与内容产出，通过持续文章宣发提升海外品牌声量与商机转化。负责国内及海外搜索引擎优化（SEO），提升官网及核心关键词的自然排名与流量。制定品牌及产品整合宣传方案，统筹线上线下活动，强化品牌行业认知度。</p>
+          <div class="p-tags">
+            <span class="p-tag">海外市场</span><span class="p-tag">Google Ads</span>
+            <span class="p-tag">SEO优化</span><span class="p-tag">独立站运营</span>
+          </div>
+          <div class="p-res">
+            <h4>核心工作</h4>
+            <ul>
+              <li>布局国际展会与多平台自媒体矩阵</li>
+              <li>优化独立站用户体验与内容，提升品牌海外声量</li>
+              <li>制定品牌及产品整合宣传方案，强化行业认知度</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills" class="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>核心能力</h2>
+      <p>覆盖商务拓展、项目管理和市场营销的多维度能力矩阵</p>
+    </div>
+    <div class="sk-grid">
+      <div class="sk">
+        <span class="sk-ico">🤝</span>
+        <h3>商务谈判</h3>
+        <p>大客户商务谈判与合同签署、招投标全流程管理、政府及企业高层关系维护、合作方案制定与推进</p>
+      </div>
+      <div class="sk">
+        <span class="sk-ico">📊</span>
+        <h3>项目管理</h3>
+        <p>从需求调研到方案设计再到交付的全流程管控，团队搭建与跨部门协调，确保100%项目交付率</p>
+      </div>
+      <div class="sk">
+        <span class="sk-ico">🔍</span>
+        <h3>竞品分析</h3>
+        <p>行业市场研究、竞品对标分析、战略决策数据洞察，跟踪互联网行业及平台运营趋势</p>
+      </div>
+      <div class="sk">
+        <span class="sk-ico">📝</span>
+        <h3>策划与文案</h3>
+        <p>商业计划书、项目可行性报告、磋商响应文件、项目建设方案等商业文档撰写，品牌宣传整合策划</p>
+      </div>
+      <div class="sk">
+        <span class="sk-ico">🎤</span>
+        <h3>演讲与PPT</h3>
+        <p>会议材料、演讲文稿与汇报资料准备，PPT视觉化呈现业务逻辑与数据，对内汇报与对外展示</p>
+      </div>
+      <div class="sk">
+        <span class="sk-ico">🌐</span>
+        <h3>数字营销与运维</h3>
+        <p>Google Ads投放、SEO搜索引擎优化、独立站运营、多平台自媒体矩阵布局、国际展会拓展</p>
+      </div>
+    </div>
+    <div class="sk-foot">
+      <p>以商务驱动增长，以项目创造价值 —— 期待与您的合作</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="contact">
+  <div class="ct-inner">
+    <h2>期待与您合作</h2>
+    <p>无论是商务合作、项目咨询还是职业机会，<br>欢迎随时联系我，一起探索商业可能。</p>
+    <div class="ct-grid">
+      <div class="ct-m">
+        <span class="ct-ico">📧</span>
+        <h3>邮箱</h3>
+        <a href="mailto:1149047188@qq.com">1149047188@qq.com</a>
+      </div>
+      <div class="ct-m">
+        <span class="ct-ico">📞</span>
+        <h3>电话</h3>
+        <a href="tel:15558019857">155-5801-9857</a>
+      </div>
+      <div class="ct-m">
+        <span class="ct-ico">📍</span>
+        <h3>坐标</h3>
+        <p>中国 · 杭州</p>
+      </div>
+    </div>
+    <div class="ct-foot">
+      <p>求职意向：商务经理 / 商务BD &nbsp;·&nbsp; 期望薪资：面议 &nbsp;·&nbsp; 求职类型：社招</p>
+    </div>
+  </div>
+</section>
+
+<script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+});
+function go(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}
+
+// ===== 混合入场动画系统 =====
+const animations = {
+  // 从下方滑入 + 淡入
+  slideUp: { from: 'translateY(40px) scale(0.97)', to: 'translateY(0) scale(1)' },
+  // 从左侧滑入
+  slideLeft: { from: 'translateX(-60px) rotate(-2deg)', to: 'translateX(0) rotate(0deg)' },
+  // 从右侧滑入
+  slideRight: { from: 'translateX(60px) rotate(2deg)', to: 'translateX(0) rotate(0deg)' },
+  // 缩放弹入
+  scaleIn: { from: 'scale(0.8)', to: 'scale(1)' },
+  // 从下方 + 模糊
+  blurUp: { from: 'translateY(30px)', to: 'translateY(0)', filterFrom: 'blur(8px)', filterTo: 'blur(0px)' },
+};
+
+function applyAnim(el, type, delay) {
+  const a = animations[type];
+  el.style.opacity = '0';
+  el.style.transform = a.from;
+  if (a.filterFrom) el.style.filter = a.filterFrom;
+  el.style.transition = `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s, filter 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s`;
+  el.dataset.animTo = a.to;
+  el.dataset.filterTo = a.filterTo || '';
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = e.target.dataset.animTo || 'translateY(0)';
+      if (e.target.dataset.filterTo) e.target.style.filter = e.target.dataset.filterTo;
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.06, rootMargin: '0px 0px -50px 0px' });
+
+// About: 左侧头像从左滑入，右侧内容从下滑入
+document.querySelectorAll('.avatar-box').forEach((el,i) => { applyAnim(el,'slideLeft',0.1); obs.observe(el); });
+document.querySelectorAll('.info-card').forEach((el,i) => { applyAnim(el,'slideLeft',0.3); obs.observe(el); });
+document.querySelectorAll('.sec-title, .sub-title').forEach((el,i) => { applyAnim(el,'blurUp',0.1); obs.observe(el); });
+document.querySelectorAll('.desc p').forEach((el,i) => { applyAnim(el,'slideUp',0.15+i*0.12); obs.observe(el); });
+
+// Stats: 依次弹入（交错延迟）
+document.querySelectorAll('.num-box').forEach((el,i) => { applyAnim(el,'scaleIn',0.1+i*0.1); obs.observe(el); });
+
+// Timeline: 交替左右滑入
+document.querySelectorAll('.tl-row').forEach((el,i) => {
+  applyAnim(el, i % 2 === 0 ? 'slideLeft' : 'slideRight', 0.1 + i * 0.12);
+  obs.observe(el);
+});
+
+// Section headers
+document.querySelectorAll('.sec-head h2').forEach(el => { applyAnim(el,'blurUp',0.05); obs.observe(el); });
+document.querySelectorAll('.sec-head p').forEach(el => { applyAnim(el,'slideUp',0.2); obs.observe(el); });
+
+// Projects: 交错缩放弹入
+document.querySelectorAll('.p-card').forEach((el,i) => {
+  applyAnim(el, i % 2 === 0 ? 'slideLeft' : 'slideRight', 0.1 + i * 0.12);
+  obs.observe(el);
+});
+
+// Skills: 依次从下滑入 + 模糊
+document.querySelectorAll('.sk').forEach((el,i) => { applyAnim(el,'blurUp',0.08+i*0.08); obs.observe(el); });
+
+// Contact
+document.querySelectorAll('.ct-inner h2').forEach(el => { applyAnim(el,'blurUp',0.05); obs.observe(el); });
+document.querySelectorAll('.ct-inner > p').forEach(el => { applyAnim(el,'slideUp',0.2); obs.observe(el); });
+document.querySelectorAll('.ct-grid').forEach(el => { applyAnim(el,'scaleIn',0.3); obs.observe(el); });
+document.querySelectorAll('.ct-m').forEach((el,i) => { applyAnim(el,'slideUp',0.35+i*0.1); obs.observe(el); });
+
+// ===== Specular Button: 鼠标跟随光泽 =====
+const specBtns = document.querySelectorAll('.btn, .nav-cta');
+window.addEventListener('pointermove', e => {
+  specBtns.forEach(btn => {
+    const rect = btn.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = Math.max(rect.left - e.clientX, 0, e.clientX - rect.right);
+    const dy = Math.max(rect.top - e.clientY, 0, e.clientY - rect.bottom);
+    const dist = Math.hypot(dx, dy);
+    const proximity = 300;
+    const t = Math.max(0, 1 - dist / proximity);
+    const opacity = t * t * (3 - 2 * t);
+    const angle = Math.atan2(e.clientY - cy, e.clientX - cx) * (180 / Math.PI) + 90;
+    btn.style.setProperty('--spec-angle', angle + 'deg');
+    btn.style.setProperty('--spec-opacity', opacity);
+  });
+});
+</script>
+</body>
+</html>
